@@ -25,5 +25,8 @@ target/
 # Test output directory
 test_output/
 
+# lcov coverage report
+lcov.info
+
 # non-public examples
 examples/non-public/

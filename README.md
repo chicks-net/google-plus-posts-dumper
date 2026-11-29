@@ -6,6 +6,7 @@
 ![Security Audit](https://img.shields.io/badge/security-cargo--audit-blue)
 ![GitHub License](https://img.shields.io/github/license/chicks-net/google-plus-posts-dumper)
 ![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/chicks-net/google-plus-posts-dumper/verify.yaml)
+[![codecov](https://codecov.io/gh/chicks-net/google-plus-posts-dumper/graph/badge.svg)](https://codecov.io/gh/chicks-net/google-plus-posts-dumper)
 ![GitHub repo size](https://img.shields.io/github/repo-size/chicks-net/google-plus-posts-dumper)
 
 ![google-plus-posts-dumper-banner](docs/google-plus-posts-dumper-banner2.png)

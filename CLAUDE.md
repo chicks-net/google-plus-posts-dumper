@@ -50,6 +50,7 @@ Claude should run "just check" instead of "cargo test".
 just                # Default: process examples/ → test_output/
 just try            # Same as above
 just backtrace      # Run with RUST_BACKTRACE=1
+just coverage       # Generate lcov.info for Codecov (requires cargo-llvm-cov)
 cargo run -- <source_dir> <dest_dir>  # Custom paths
 ```
 
