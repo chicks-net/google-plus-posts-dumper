@@ -39,6 +39,11 @@ newdep crate_name:
   cargo add {{crate_name}}
   cargo doc
 
+# generate lcov.info coverage report for Codecov (requires cargo-llvm-cov)
+[group('Rust')]
+coverage:
+  cargo llvm-cov --workspace --lcov --output-path lcov.info
+
 # count posts per month
 [group('Rust')]
 count_posts output_dir='test_output':

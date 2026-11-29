@@ -1,0 +1,13 @@
+---
+# Codecov configuration - see https://docs.codecov.com/docs/codecov-yaml
+coverage:
+  status:
+    project:
+      default:
+        # green unless total coverage drops more than 1% vs the base commit
+        target: auto
+        threshold: 1%
+    patch:
+      default:
+        # show new-code coverage on PRs without gating merges on it
+        informational: true

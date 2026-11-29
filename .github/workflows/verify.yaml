@@ -52,3 +52,45 @@ jobs:
 
     - name: Test with just check
       run: just check
+
+  coverage:
+    # Single Linux run generates the Codecov report; the test job's OS
+    # matrix above already covers cross-platform behavior.
+    runs-on: ubuntu-latest
+
+    permissions:
+      # The Codecov GitHub App is enabled for this repo, so OIDC mints a
+      # short-lived upload token.  No CODECOV_TOKEN secret to manage.
+      id-token: write
+      contents: read
+
+    env:
+      RUSTFLAGS: --deny warnings
+
+    steps:
+    - uses: actions/checkout@v7
+
+    - uses: extractions/setup-just@v4
+
+    - name: Install cargo-llvm-cov
+      run: |
+        rustup component add llvm-tools-preview
+        cargo install cargo-llvm-cov --locked
+
+    - name: Generate lcov report
+      run: just coverage
+
+    - name: Upload coverage to Codecov
+      # SHA-pinned because this step handles the OIDC token; Renovate
+      # updates the pin through the # vX.Y.Z comment (github-actions
+      # manager), same as the pins in actionlint.yml and scorecards.yml.
+      uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+      with:
+        files: lcov.info
+        use_oidc: true
+        # Fail only where an OIDC token could actually be minted: pushes
+        # (including main, where the coverage baseline lives) and
+        # same-repo PRs.  Fork PRs run with a read-only GITHUB_TOKEN and
+        # cannot mint an OIDC token, so their tokenless upload attempt
+        # must not break CI.
+        fail_ci_if_error: ${{ github.event_name != 'pull_request' || !github.event.pull_request.head.repo.fork }}
