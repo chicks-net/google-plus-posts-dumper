@@ -30,3 +30,6 @@ lcov.info
 
 # non-public examples
 examples/non-public/
+
+# asciinema recordings (just pr/again, flags.asciinema-record)
+/.cache
